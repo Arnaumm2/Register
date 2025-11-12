@@ -58,7 +58,7 @@ public class Main {
         final HttpServer server = startServer();
 
         StaticHttpHandler staticHttpHandler = new StaticHttpHandler("./public/");
-        server.getServerConfiguration().addHttpHandler(staticHttpHandler, "/");
+        server.getServerConfiguration().addHttpHandler(staticHttpHandler, "/dsaApp/");
 
 
         System.out.println(String.format("Jersey app started with WADL available at "

@@ -1,78 +1,48 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página Básica</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Registre d'Usuari</title>
 </head>
 <body>
-<header>
-    <h1>Mi Página Web</h1>
-    <div class="container">
-        <h2>Contextual Classes</h2>
-        <p>Contextual classes can be used to color table rows or table cells. The classes that can be used are: .active, .success, .info, .warning, and .danger.</p>
-        <table class="table">
-            <thead>
-            <tr>
-                <th>Firstname</th>
-                <th>Lastname</th>
-                <th>Email</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>Default</td>
-                <td>Defaultson</td>
-                <td>def@somemail.com</td>
-            </tr>
-            <tr class="success">
-                <td>Success</td>
-                <td>Doe</td>
-                <td>john@example.com</td>
-            </tr>
-            <tr class="danger">
-                <td>Danger</td>
-                <td>Moe</td>
-                <td>mary@example.com</td>
-            </tr>
-            <tr class="info">
-                <td>Info</td>
-                <td>Dooley</td>
-                <td>july@example.com</td>
-            </tr>
-            <tr class="warning">
-                <td>Warning</td>
-                <td>Refs</td>
-                <td>bo@example.com</td>
-            </tr>
-            <tr class="active">
-                <td>Active</td>
-                <td>Activeson</td>
-                <td>act@example.com</td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
+<h2>Registrar Usuari</h2>
+<form id="formUsuari">
+    <label>Email:</label><br>
+    <input type="email" id="email" required><br><br>
 
-</header>
-<nav>
-    <ul>
-        <li><a href="#">Inicio</a></li>
-        <li><a href="#">Acerca de</a></li>
-        <li><a href="#">Contacto</a></li>
-    </ul>
-</nav>
-<main>
-    <section>
-        <h2>Bienvenido</h2>
-        <p>Este es un ejemplo de estructura HTML básica.</p>
-    </section>
-</main>
-<footer>
-    <p>&copy; 2025 Mi Página Web</p>
-</footer>
+    <label>Contrasenya:</label><br>
+    <input type="password" id="password" required><br><br>
+
+    <label>Nom:</label><br>
+    <input type="text" id="nom" required><br><br>
+
+    <label>Cognom:</label><br>
+    <input type="text" id="cognom" required><br><br>
+
+    <button type="submit">Registrar</button>
+</form>
+
+<p id="missatge"></p>
+
+<script>
+    document.getElementById("formUsuari").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const usuari = {
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value,
+            nom: document.getElementById("nom").value,
+            cognom: document.getElementById("cognom").value
+        };
+
+        const resposta = await fetch("http://localhost:8080/dsaApp/Operaciones/usuaris", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(usuari)
+        });
+
+        const text = await resposta.text();
+        document.getElementById("missatge").textContent = `${resposta.status}: ${text}`;
+    });
+</script>
 </body>
 </html>
-
-

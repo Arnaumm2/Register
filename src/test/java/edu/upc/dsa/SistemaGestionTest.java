@@ -4,16 +4,16 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import edu.upc.dsa.models.*;
+
 import java.util.List;
 
 
 public class SistemaGestionTest {
-        BibliotecaManager bibliotecaManager;
+        SistemaManager bibliotecaManager;
 
         @Before
         public void setUp() {
-            this.bibliotecaManager = BibliotecaManagerImpl.getInstance();
+            this.bibliotecaManager = SistemaManagerImpl.getInstance();
             this.bibliotecaManager.clear();
 
 
@@ -55,7 +55,7 @@ public class SistemaGestionTest {
             Lector lector = new Lector("Lector 3", "Joan", "Martingala", "af4774B", "20/20/20", "Barcelona", "Avinguda Joansan 133");
             bibliotecaManager.afegirLector(lector);
 
-            Lector l = ((BibliotecaManagerImpl) bibliotecaManager).getLectors().get("Lector 3");
+            Lector l = ((SistemaManagerImpl) bibliotecaManager).getLectors().get("Lector 3");
             Assert.assertNotNull(l);
             Assert.assertEquals("Joan", l.getNom());
             Assert.assertEquals("Martingala", l.getCognoms());
@@ -63,29 +63,29 @@ public class SistemaGestionTest {
 
         @Test
         public void testEmmagatzemarLlibre() {
-            int midaInicial = ((BibliotecaManagerImpl) bibliotecaManager).getMagatzem().size();
+            int midaInicial = ((SistemaManagerImpl) bibliotecaManager).getMagatzem().size();
             Llibre nou = new Llibre("B5", "ISBN005", "El Senyor dels Anells", "Minotauro",
                     1954, 1, "J.R.R. Tolkien", "Fantasia");
             bibliotecaManager.emmagatzemarLlibre(nou);
-            int midaFinal = ((BibliotecaManagerImpl) bibliotecaManager).getMagatzem().size();
+            int midaFinal = ((SistemaManagerImpl) bibliotecaManager).getMagatzem().size();
             Assert.assertEquals(midaInicial + 1, midaFinal);
         }
 
         @Test
         public void testCatalogarLlibre() {
-            int midaInicialMagatzem = ((BibliotecaManagerImpl) bibliotecaManager).getMagatzem().size();
+            int midaInicialMagatzem = ((SistemaManagerImpl) bibliotecaManager).getMagatzem().size();
             Assert.assertTrue(midaInicialMagatzem >= 0);
 
-            Llibre llibreCatalogat = ((BibliotecaManagerImpl) bibliotecaManager).getLlibresCatalogats().values().iterator().next();
+            Llibre llibreCatalogat = ((SistemaManagerImpl) bibliotecaManager).getLlibresCatalogats().values().iterator().next();
             Assert.assertNotNull(llibreCatalogat);
         }
 
 
         @Test
         public void testPrestarLlibre() {
-            Lector lector = ((BibliotecaManagerImpl) bibliotecaManager).getLectors().get("Lector 1");
+            Lector lector = ((SistemaManagerImpl) bibliotecaManager).getLectors().get("Lector 1");
             bibliotecaManager.prestarLlibre("P1", lector.getIdLector(), "ISBN004");
-            List<Prestec> prestecs = ((BibliotecaManagerImpl) bibliotecaManager).getPrestecs();
+            List<Prestec> prestecs = ((SistemaManagerImpl) bibliotecaManager).getPrestecs();
             Assert.assertTrue(prestecs.size() >= 5);
             Prestec prestatNou = null;
             for (Prestec p : prestecs) {
@@ -103,7 +103,7 @@ public class SistemaGestionTest {
         }
         @Test
         public void testConsultarPrestecsLector() {
-            Lector lector = ((BibliotecaManagerImpl) bibliotecaManager).getLectors().get("Lector 1");
+            Lector lector = ((SistemaManagerImpl) bibliotecaManager).getLectors().get("Lector 1");
             bibliotecaManager.prestarLlibre("P2", lector.getIdLector(), "ISBN004");
 
             List<Prestec> llista = bibliotecaManager.consultarPrestecsLector(lector.getIdLector());
